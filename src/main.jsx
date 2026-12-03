@@ -6,12 +6,13 @@ import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 // Importamos el componente raíz con el mapa de rutas
 import App from './App.jsx';
+import './index.css';
 
 // Buscamos el elemento #root y renderizamos la aplicación envuelta en el router
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    {/* basename toma '/frutivalle/' desde vite.config.js en producción */}
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
+    {/* basename toma '/examenfrontend/' desde vite.config.js en producción */}
+    <BrowserRouter basename="/examenfrontend">
       <App />
     </BrowserRouter>
   </StrictMode>
