@@ -1,7 +1,7 @@
 // seccion de mis compras 
 import { NavLink, Outlet } from 'react-router-dom';
 
-import banner from '../assets/banner-compras.svg';
+import banner from '../assets/fruta3.jpg';
 import { useCarritoStore } from '../store/useCarritoStore.js';
 
 function SectionCompras() {
