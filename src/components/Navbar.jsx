@@ -7,7 +7,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 // exacta: false -> activo también en sus sub-rutas (/pokedex/axios)
 const BOTONES = [
     { texto: 'Inicio', ruta: '/', exacta: true },
-    { texto: 'Vitrina', ruta: '/vitrina', exacta: false },
+    { texto: 'Vitrina', ruta: '/catalogo', exacta: false },
     { texto: 'Mi canasta ', ruta: '/compras', exacta: true },
     { texto: 'Mi pedido', ruta: '/compras/resumen', exacta: true },
 ];

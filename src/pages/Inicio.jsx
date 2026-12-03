@@ -5,8 +5,8 @@
 // ============================================================
 import { useNavigate } from 'react-router-dom';
 
-import bannerCatalogo from '../assets/banner-catalogo.svg';
-import bannerCompras from '../assets/banner-compras.svg';
+import bannerCatalogo from '../assets/fruta3.jpg';
+import bannerCompras from '../assets/fruta2.jpg';
 
 function Inicio() {
     const navigate = useNavigate();
