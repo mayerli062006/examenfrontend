@@ -1,10 +1,13 @@
-// subpagina que trae productos de fakestoreapi con fetch
+// subpagina que trae frutas de DummyJSON con fetch
 import { useState, useEffect } from 'react';
 
 import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio } from '../utils/formato.js';
 
-const URL_FAKESTORE = 'https://fakestoreapi.com/products';
+const URL_FRUTAS = 'https://dummyjson.com/products/category/groceries';
+
+// Lista de tags para quedarnos solo con las frutas de la categoría groceries
+const NOMBRES_FRUTAS = ['apple', 'kiwi', 'lemon', 'mulberry', 'strawberry'];
 
 function ProductosFetch() {
   // ---------- ESTADOS LOCALES ----------
@@ -28,7 +31,7 @@ function ProductosFetch() {
         setCargando(true);
 
         // 1. Hacemos la petición
-        const respuesta = await fetch(URL_FAKESTORE, {
+        const respuesta = await fetch(URL_FRUTAS, {
           signal: controlador.signal,
         });
 
@@ -38,25 +41,29 @@ function ProductosFetch() {
         }
 
         // 3. Convertimos el cuerpo de la respuesta a JSON
+        //    (DummyJSON devuelve un objeto { products: [...] })
         const datos = await respuesta.json();
 
-        // 4. NORMALIZAMOS: dejamos los datos con nuestros propios
-        //    nombres en español. El prefijo "fs-" evita que el id
-        //    choque con los productos de DummyJSON en el carrito.
-        const normalizados = datos.map((p) => ({
-          id: `fs-${p.id}`,
-          titulo: p.title,
-          precio: p.price,
-          imagen: p.image,
-          categoria: p.category,
-        }));
+        // 4. FILTRAMOS Y NORMALIZAMOS: nos quedamos solo con frutas
+        //    y dejamos los campos con nuestros nombres en español.
+        const normalizados = datos.products
+          .filter((p) =>
+            NOMBRES_FRUTAS.some((fruta) => p.title.toLowerCase().includes(fruta))
+          )
+          .map((p) => ({
+            id: `fr-${p.id}`,
+            titulo: p.title,
+            precio: p.price,
+            imagen: p.thumbnail,
+            categoria: 'frutas',
+          }));
 
         setProductos(normalizados);
         setError(null);
       } catch (err) {
         // Si fue una cancelación, no es un error real
         if (err.name !== 'AbortError') {
-          setError('No se pudieron cargar los productos. ' + err.message);
+          setError('No se pudieron cargar las frutas. ' + err.message);
         }
       } finally {
         // Solo apagamos el "cargando" si la petición no fue cancelada
@@ -81,7 +88,7 @@ function ProductosFetch() {
     return (
       <div className="estado estado--cargando">
         <span className="spinner" aria-hidden="true"></span>
-        Cargando productos con fetch...
+        Cargando frutas con fetch...
       </div>
     );
   }
@@ -94,21 +101,21 @@ function ProductosFetch() {
     <div>
       <div className="catalogo__barra">
         <h2 className="catalogo__titulo">
-          FakeStoreAPI <span className="etiqueta">fetch</span>
+          Frutería API <span className="etiqueta">fetch</span>
         </h2>
 
         {/* Input CONTROLADO: su valor vive en el estado "busqueda" */}
         <input
           type="search"
           className="buscador"
-          placeholder="Buscar producto..."
+          placeholder="Buscar fruta..."
           value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)}
         />
       </div>
 
       {productosFiltrados.length === 0 ? (
-        <p className="estado">No hay productos que coincidan con "{busqueda}".</p>
+        <p className="estado">No hay frutas que coincidan con "{busqueda}".</p>
       ) : (
         <div className="grilla">
           {/* Pintamos cada producto directamente aquí (sin props) */}

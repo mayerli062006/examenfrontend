@@ -28,7 +28,7 @@ function Carrito() {
         <button
           type="button"
           className="btn btn--primario"
-          onClick={() => navigate('/vitrina')}
+          onClick={() => navigate('/catalogo')}
         >
           Ir a la vitrina
         </button>
