@@ -28,7 +28,7 @@ import ProductosFetch from './pages/ProductosFetch.jsx';
 import ProductosAxios from './pages/ProductosAxios.jsx';
 import Carrito from './pages/Carrito.jsx';
 import Resumen from './pages/Resumen.jsx';
-
+import NoEncontrado from './pages/NoEncontrado.jsx';
 
 function App() {
   return (
@@ -51,7 +51,7 @@ function App() {
         </Route>
 
         {/* Cualquier otra URL que no exista */}
-       
+        <Route path="*" element={<NoEncontrado />} />
       </Route>
     </Routes>
   );

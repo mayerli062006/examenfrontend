@@ -28,7 +28,7 @@ function Inicio() {
                     <button
                         type="button"
                         className="btn btn--primario"
-                        onClick={() => navigate('/vitrina')}
+                        onClick={() => navigate('/catalogo')}
                     >
                         Ver Vitrina
                     </button>
